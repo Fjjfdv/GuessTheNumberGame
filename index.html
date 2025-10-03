@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+        .main {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #btn2 {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="main">
+        <h1>Game</h1>
+        <br>
+        <h5>Enter a Random number between 1 and 100</h5>
+        <br>
+        <input id="input" type="number" name="" id="" class="form-control w-50" placeholder="Enter a number">
+        <br>
+        <button id="btn" class="btn btn-primary" onclick="check()">Check</button>
+        <button id="btn2" class="btn btn-secondary" onclick="reset()">Reset</button>
+        <br>
+        <h6 id="msg"></h6>
+    </div>
+    <script>
+        let ip = document.getElementById("input");
+        let bt = document.getElementById("btn");
+        let mg = document.getElementById("msg");
+        let bt2 = document.getElementById("btn2");
+
+        function generateRandomNumber() {
+            let a;
+            a = Math.ceil(Math.random() * 100);
+            console.log("a:", a);
+            return a;
+        }
+        let n = generateRandomNumber();
+        console.log(n);
+
+        function check() {
+            let i = parseInt(ip.value);
+            if (i === n) {
+                mg.textContent = "Hurry! you win Its correct number";
+                mg.style.color = "green";
+                bt2.style.display = "block";
+                bt.style.display = "none";
+            }
+            else if (i > 0 && i < n) {
+                mg.textContent = "Number is less than correct number";
+                mg.style.color = "grey";
+            }
+            else if (i > n && i < 100) {
+                mg.textContent = "Number is greater than correct number";
+                mg.style.color = "grey";
+            }
+            else{
+                mg.textContent = "Please enter a valid number";
+                mg.style.color = "black";
+            }
+        }
+        function reset() {
+            mg.textContent="";
+            bt2.style.display = "none";
+            bt.style.display = "block";
+            ip.value = "";
+            n = generateRandomNumber();
+        }
+    </script>
+</body>
+
+</html>
